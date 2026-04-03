@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycling Tips - Smart E-Waste</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .tips-header {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .tip-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 3rem;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .tip-content {
+            padding: 25px;
+        }
+
+        .tip-content h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <h1 class="logo">♻️ Smart E-Waste</h1>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tips.html" class="active">Recycling Tips</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/login.html">Login</a></li>
+            <li><a href="/register.html">Register</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="tips-header">
+    <div class="container">
+        <h1>♻️ Smart Recycling Tips</h1>
+        <p>Learn how to dispose your electronic waste responsibly</p>
+    </div>
+</div>
+
+<div class="container">
+    <div id="tipsGrid" class="tips-grid">
+        <p>Loading tips...</p>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Smart E-Waste Management. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    async function loadTips() {
+        try {
+            const response = await fetch('/api/tips');
+            const tips = await response.json();
+
+            const grid = document.getElementById('tipsGrid');
+            const icons = ['🌱', '💡', '♻️', '🌍', '🔋'];
+
+            grid.innerHTML = tips.map((tip, i) => `
+                <div class="tip-card">
+                    <div class="tip-icon">${icons[i % icons.length]}</div>
+                    <div class="tip-content">
+                        <h3>${tip.title}</h3>
+                        <p>${tip.content}</p>
+                    </div>
+                </div>
+            `).join('');
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+    loadTips();
+</script>
+</body>
+</html>
